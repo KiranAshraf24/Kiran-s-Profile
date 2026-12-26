@@ -419,6 +419,23 @@ img,
   transition: transform 0.3s ease;
 }
 
+.info-section:hover,
+.timeline-section:hover {
+  transform: translateY(-2px);
+}
+
+.left-column .info-section:nth-child(2) {
+  animation-delay: 0.08s;
+}
+
+.left-column .info-section:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+.left-column .info-section:nth-child(4) {
+  animation-delay: 0.24s;
+}
+
 .info-section h2,
 .timeline-section h2 {
   display: flex;
@@ -491,6 +508,11 @@ img,
   align-items: center;
   gap: 0.5rem;
   text-align: center;
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+.skill-item:hover {
+  transform: translateY(-4px);
 }
 
 .skill-ring {
@@ -561,6 +583,13 @@ img,
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
+}
+
+.filter-btn:focus-visible,
+.action-btn:focus-visible,
+.back-to-top:focus-visible {
+  outline: 3px solid rgba(42, 110, 169, 0.35);
+  outline-offset: 3px;
 }
 
 .filter-btn.is-active,
@@ -1344,6 +1373,7 @@ body.dark-mode .filter-btn {
     align-items: center;
     justify-content: center;
     text-align: center;
+    min-height: auto;
     padding: 4.8rem 1rem 2rem;
     gap: 1rem;
   }
@@ -1360,6 +1390,7 @@ body.dark-mode .filter-btn {
     flex-direction: column;
     align-items: center;
     gap: 1rem;
+    transform: translateX(0);
   }
 
   .title-block {
@@ -1389,8 +1420,8 @@ body.dark-mode .filter-btn {
   }
 
   .top-logo--farmevo {
-    width: 160px;
-    height: 78px;
+    width: min(160px, 42vw);
+    height: min(78px, 21vw);
   }
 
   .title-farmevo {
@@ -1459,5 +1490,49 @@ body.dark-mode .filter-btn {
 
   .organization-inline span {
     font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .content-grid {
+    padding: 1.5rem 1rem 0;
+  }
+
+  .profile-summary-bottom {
+    padding: 0 1rem 1rem;
+  }
+
+  .skills-grid,
+  .language-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .language-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .timeline-item {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+    padding: 0.85rem;
+  }
+
+  .timeline-dot {
+    display: none;
+  }
+
+  .date {
+    font-size: 0.78rem;
+  }
+
+  .entry-content h3 {
+    font-size: 0.92rem;
+  }
+
+  .back-to-top {
+    right: 14px;
+    bottom: 14px;
+    width: 44px;
+    height: 44px;
   }
 }
